@@ -1,5 +1,5 @@
 ---
-name: Generated package
+name: Template smoke test
 
 # yamllint disable-line rule:truthy
 on:
