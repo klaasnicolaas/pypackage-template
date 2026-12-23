@@ -5,7 +5,7 @@
   ],
   "github-actions": {
     "managerFilePatterns": [
-      "/^(workflow-templates|(template/)?\\.github/workflows)/[^/]+\\.ya?ml$/",
+      "/^(workflow-templates|(template/)?\\.github/workflows)/[^/]+\\.ya?ml(\\.j2)?$/",
       "/(^|/)action\\.ya?ml$/"
     ]
   }

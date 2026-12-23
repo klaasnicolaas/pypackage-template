@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🏗 Set up uv
-        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
           python-version: {{ '${{ env.DEFAULT_PYTHON }}' }}
@@ -45,7 +45,7 @@ jobs:
       - name: 🏗 Build package
         run: uv build --no-sources
       - name: 🚀 Publish package to PyPi
-        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           verbose: true
           print-hash: true
@@ -56,9 +56,10 @@ jobs:
     runs-on: ubuntu-latest
     environment: release
     needs: release
+    permissions: {}
     steps:
       - name: 🦋 Post release to Bluesky
-        uses: myConsciousness/bluesky-post@96827d0a9604cb228b11b3095f6961196efba4a0 # v5
+        uses: myConsciousness/bluesky-post@2d132869a6a51dea18183a26984a09f67744417e # v6
         with:
           text: |
             ⬆️ {{ '${{ github.event.release.tag_name }}' }} of {{ '${{ github.event.repository.name }}' }} just released 🎉 #python #package #release
