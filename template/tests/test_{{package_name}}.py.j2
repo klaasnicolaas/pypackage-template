@@ -1,9 +1,13 @@
 {% set client_class = project_name.replace(" ", "").replace("-", "") -%}
 """Basic tests for {{ project_name }}."""
 
+from unittest.mock import patch
+
+import pytest
+from aiohttp import ClientError, ClientSession
 from aresponses import ResponsesMockServer
 
-from {{ package_name }} import {{ client_class }}
+from {{ package_name }} import {{ client_class }}, {{ client_class }}ConnectionError
 from {{ package_name }}.const import API_HOST
 
 
@@ -24,3 +28,16 @@ async def test_json_request(aresponses: ResponsesMockServer) -> None:
         response = await client._request("test")
 
     assert response == {"status": "ok"}
+
+
+@pytest.mark.parametrize("error", [ClientError, TimeoutError])
+async def test_connection_error(error: type[Exception]) -> None:
+    """Wrap request failures without closing the caller's session."""
+    async with ClientSession() as session:
+        async with {{ client_class }}(session=session) as client:
+            with (
+                patch.object(session, "request", side_effect=error),
+                pytest.raises({{ client_class }}ConnectionError),
+            ):
+                await client._request("test")
+        assert not session.closed
