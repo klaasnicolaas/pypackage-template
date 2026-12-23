@@ -5,7 +5,7 @@
       "yarl": ">=1.25.0"
     },
     "dev": {
-      "aresponses": "3.0.0",
+      "aresponses": "3.1.0",
       "codespell": "2.4.3",
       "covdefaults": "2.3.0",
       "coverage": {
