@@ -1,5 +1,5 @@
 ---
-name: Generated package
+name: Template smoke test
 
 # yamllint disable-line rule:truthy
 on:
@@ -16,7 +16,11 @@ permissions:
 
 jobs:
   smoke-test:
-    name: Generate and validate package
+    name: >-
+      Python ${{ matrix.python }}${{ github.event_name == 'workflow_dispatch' &&
+      format(' · {0} · {1} · {2}', matrix.license.spdx,
+      matrix.community_defaults && 'Shared templates' || 'Local templates',
+      matrix.bluesky && 'Bluesky on' || 'Bluesky off') || '' }}
     runs-on: ubuntu-latest
     # Pull requests use one representative configuration. Run manually for full coverage.
     strategy:
